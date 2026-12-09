@@ -32,9 +32,11 @@ jobs:
         run: npm ci
 
       - name: Check for eslint-disable
-        uses: naomi-lgbt/eslint-disable-action@main
-        with:
-          directories: "src"
+        run: |
+          if grep -rnE "eslint-disable" src; then
+            echo "::error::eslint-disable comments are not allowed in src"
+            exit 1
+          fi
 
       - name: Lint Source Files
         run: npm run lint
