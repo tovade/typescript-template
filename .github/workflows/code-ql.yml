@@ -14,8 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         language: ["javascript-typescript"]
-        node-version: [24.x]
+        node-version: [26.x]
     permissions:
+      actions: read
       contents: read
       security-events: write
     steps:
