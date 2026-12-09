@@ -1,4 +1,5 @@
 // @ts-check
+import eslintComments from "@eslint-community/eslint-plugin-eslint-comments";
 import js from "@eslint/js";
 import prettierRecommended from "eslint-plugin-prettier/recommended";
 import promise from "eslint-plugin-promise";
@@ -94,6 +95,14 @@ export default defineConfig(
     files: ["**/*.cjs"],
     languageOptions: { sourceType: "commonjs" },
     rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
+
+  {
+    files: ["src/**"],
+    plugins: { "@eslint-community/eslint-comments": eslintComments },
+    rules: {
+      "@eslint-community/eslint-comments/no-use": ["error", { allow: [] }],
+    },
   },
 
   {
